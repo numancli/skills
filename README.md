@@ -38,6 +38,10 @@ The script ends with a summary. Each skill's full output is in `logs/<skill>.log
 
 Restart Claude Code, Cursor or Codex after installing so it loads the new skills.
 
+## Install from local checkouts
+
+Run `./install.sh --local .. bite-watch makeup-guide` when the repositories are sibling folders. Use only a trusted directory because the installer executes scripts from those folders. Add `--dry-run` to check paths first. A missing folder fails that skill without fetching it. The marketplace-only video plugin is skipped. Individual installers may still download dependencies.
+
 ## Test
 
 ```bash

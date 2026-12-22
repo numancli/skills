@@ -22,7 +22,16 @@ ok "--list"
 out="$(bash "${I}" --dry-run)" || die "--dry-run failed"
 [[ ! -e "${FAKE}/repos" && ! -e "${HOME}/.agents" ]] || die "--dry-run changed the disk"
 echo "${out}" | grep -q "would install nummode" || die "--dry-run did not list nummode"
+[[ ! -e "$SKILLS_LOG_DIR" ]] || die "dry run created log directory"
 ok "--dry-run changes nothing"
+
+mkdir -p "$FAKE/local repos/bite-watch"
+echo local-copy >"$FAKE/local repos/bite-watch/SKILL.md"
+bash "$I" --local "$FAKE/local repos" bite-watch || die "local install failed"
+grep -qx local-copy "$HOME/.agents/skills/bite-watch/SKILL.md" || die "wrong local source"
+if bash "$I" --local "$FAKE/local repos" deep-research; then die "missing checkout accepted"; fi
+[[ ! -e "$SKILLS_REPOS_DIR" ]] || die "local mode cloned a repository"
+ok "local checkout with spaces, no remote fallback"
 
 if bash "${I}" nope >/dev/null 2>&1; then die "unknown skill accepted"; fi
 if bash "${I}" --frobnicate >/dev/null 2>&1; then die "unknown option accepted"; fi

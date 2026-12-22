@@ -6,6 +6,7 @@
 #   ./install.sh --skip copycat     everything except these (repeatable, or comma list)
 #   ./install.sh --list             show the skills and what each needs
 #   ./install.sh --dry-run          show what would run, change nothing
+#   ./install.sh --local DIR        use local project checkouts without cloning or pulling
 #   ./install.sh --with-browser     also download Chromium for Copycat (~150 MB)
 #
 # Each skill lives in its own repository. This script clones it into ./repos/<repo>
@@ -31,13 +32,14 @@ SKILLS=(
   "makeup-guide|Claude-makeup-skill|git|Interview first, then researched makeup recommendations"
 )
 
+LOCAL_DIR=""
 DRY_RUN=0
 WITH_BROWSER=0
 LIST=0
 ONLY=()
 SKIP=()
 
-usage() { sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; }
 
 field() { printf '%s' "$1" | cut -d'|' -f"$2"; }
 
@@ -69,6 +71,13 @@ add_names() { # add_names ARRAY_NAME "a,b c"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    --local)
+      if [[ $# -lt 2 || ! -d "$2" ]]; then
+        echo "error: --local requires a directory containing the project folders" >&2
+        exit 2
+      fi
+      LOCAL_DIR="$(cd -- "$2" && pwd -P)" || exit 2
+      shift ;;
     --list) LIST=1 ;;
     --dry-run) DRY_RUN=1 ;;
     --with-browser) WITH_BROWSER=1 ;;
@@ -170,7 +179,7 @@ fetch_repo() { # fetch_repo REPO -> 0 when the checkout is ready
   git clone --quiet "${REPO_BASE}/${repo}" "${dir}"
 }
 
-mkdir -p "${LOG_DIR}"
+if [[ "$DRY_RUN" -eq 0 ]]; then mkdir -p "${LOG_DIR}" || exit 1; fi
 ok=() skipped=() failed=()
 
 for row in "${SKILLS[@]}"; do
@@ -182,6 +191,21 @@ for row in "${SKILLS[@]}"; do
     skipped+=("${name} (--skip)")
     continue
   fi
+  if [[ -n "$LOCAL_DIR" ]]; then
+    if [[ "$name" == product-video ]]; then
+      skipped+=("$name (marketplace installation requires remote access)")
+      continue
+    fi
+    if [[ ! -d "$LOCAL_DIR/$repo" ]]; then
+      echo "missing local checkout: $LOCAL_DIR/$repo" >&2
+      if [[ "$DRY_RUN" -eq 0 ]]; then
+        echo "missing local checkout: $LOCAL_DIR/$repo" > "$LOG_DIR/$name.log"
+      fi
+      failed+=("$name")
+      continue
+    fi
+    need="${need#git}"
+  fi
   miss="$(missing_commands "${need}")"
   if [[ -n "${miss}" ]]; then
     echo "skip  ${name}: missing ${miss}"
@@ -189,7 +213,9 @@ for row in "${SKILLS[@]}"; do
     continue
   fi
   if [[ "${DRY_RUN}" -eq 1 ]]; then
-    if [[ " ${need} " == *" git "* ]]; then
+    if [[ -n "$LOCAL_DIR" ]]; then
+      echo "would install $name from $LOCAL_DIR/$repo"
+    elif [[ " ${need} " == *" git "* ]]; then
       echo "would install ${name}: clone or pull ${REPO_BASE}/${repo}, then run its installer"
     else
       echo "would install ${name}: run its installer"
@@ -201,7 +227,9 @@ for row in "${SKILLS[@]}"; do
   printf 'install %-15s ' "${name}"
   (
     set -e
-    if [[ " ${need} " == *" git "* ]]; then
+    if [[ -n "$LOCAL_DIR" ]]; then
+      cd -- "$LOCAL_DIR/$repo"
+    elif [[ " ${need} " == *" git "* ]]; then
       fetch_repo "${repo}"
       cd "${REPOS_DIR}/${repo}"
     fi
@@ -224,7 +252,10 @@ verb="installed"
 [[ "${DRY_RUN}" -eq 1 ]] && verb="would install"
 echo "${verb}: ${#ok[@]}   skipped: ${#skipped[@]}   failed: ${#failed[@]}"
 for s in "${skipped[@]:-}"; do [[ -n "${s}" ]] && echo "  skipped  ${s}"; done
-for s in "${failed[@]:-}"; do [[ -n "${s}" ]] && echo "  failed   ${s}  (${LOG_DIR}/${s}.log)"; done
+for s in "${failed[@]}"; do
+  if [[ "$DRY_RUN" -eq 1 ]]; then echo "  failed   $s"
+  else echo "  failed   $s  ($LOG_DIR/$s.log)"; fi
+done
 if [[ "${DRY_RUN}" -eq 0 && "${#ok[@]}" -gt 0 ]]; then
   echo "Restart your agent (Claude Code, Cursor, Codex) so it loads the new skills."
 fi
