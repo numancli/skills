@@ -52,7 +52,13 @@ known() {
 add_names() { # add_names ARRAY_NAME "a,b c"
   local -n target="$1"
   local name
-  for name in ${2//,/ }; do
+  local -a names=()
+  read -r -a names <<< "${2//,/ }"
+  if (( ${#names[@]} == 0 )); then
+    echo "error: expected a skill name" >&2
+    exit 2
+  fi
+  for name in "${names[@]}"; do
     if ! known "${name}"; then
       echo "error: unknown skill '${name}'. Run ./install.sh --list" >&2
       exit 2

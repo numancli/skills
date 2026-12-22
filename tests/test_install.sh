@@ -26,6 +26,8 @@ ok "--dry-run changes nothing"
 
 if bash "${I}" nope >/dev/null 2>&1; then die "unknown skill accepted"; fi
 if bash "${I}" --frobnicate >/dev/null 2>&1; then die "unknown option accepted"; fi
+if bash "${I}" --dry-run --skip= >/dev/null 2>&1; then die "empty skip accepted"; fi
+if bash "${I}" --dry-run "" >/dev/null 2>&1; then die "empty selection accepted"; fi
 ok "bad arguments rejected"
 
 out="$(bash "${I}" nummode deep-research bite-watch makeup-guide)" || { echo "${out}"; cat "${FAKE}"/logs/*.log; die "install failed"; }
