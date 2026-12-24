@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One clone, every byte4day agent skill.
+# One clone, every numancli agent skill.
 #
 #   ./install.sh                    install or update everything
 #   ./install.sh nummode copycat    only these
@@ -15,7 +15,7 @@
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-REPO_BASE="${SKILLS_REPO_BASE:-https://github.com/byte4day}"
+REPO_BASE="${SKILLS_REPO_BASE:-https://github.com/numancli}"
 REPOS_DIR="${SKILLS_REPOS_DIR:-${ROOT}/repos}"
 LOG_DIR="${SKILLS_LOG_DIR:-${ROOT}/logs}"
 
@@ -157,7 +157,7 @@ install_terminal-linux() {
 install_devops() { python3 installers/install.py --all --global --update || python3 installers/install.py --all --global; }
 install_quranflow() { ./install.sh; }
 install_product-video() {
-  claude plugin marketplace add byte4day/claude-video-skill || true   # already added is fine
+  claude plugin marketplace add numancli/claude-video-skill || true   # already added is fine
   claude plugin install product-video@product-video
 }
 install_bite-watch() { plain_skill bite-watch; }

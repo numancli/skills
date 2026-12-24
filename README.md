@@ -1,9 +1,9 @@
 # skills
 
-Every byte4day agent skill, installed from one clone.
+Every numancli agent skill, installed from one clone.
 
 ```bash
-git clone https://github.com/byte4day/skills
+git clone https://github.com/numancli/skills
 cd skills
 ./install.sh
 ```
@@ -14,15 +14,15 @@ Run it again any time to update. Each skill lives in its own repository; the scr
 
 | Skill | Needs | What it does |
 |---|---|---|
-| [nummode](https://github.com/byte4day/nummode) | git, python3 | Routes installed skills for big prompts; relays work to other agent CLIs |
-| [deep-research](https://github.com/byte4day/deep-research) | git, python3 | Research skill and agent with a verified source ledger |
-| [copycat](https://github.com/byte4day/Copycat) | git, node 20+, npm | Inspects a UI in a real browser and rebuilds it in your stack |
-| [terminal-linux](https://github.com/byte4day/terminal-linux) | git, uv | A separate Linux desktop that agents can see and control |
-| [devops](https://github.com/byte4day/devops-agent) | git, python3 | Deploy, debug and roll back apps from a coding agent |
-| [quranflow](https://github.com/byte4day/quranflow) | git, python3 (mpv to play) | Qur'an recitation in the background while you code |
-| [product-video](https://github.com/byte4day/claude-video-skill) | claude CLI | Claude Code plugin: product or game to a QA-gated promo video |
-| [bite-watch](https://github.com/byte4day/bite-watch) | git | Gets you from "what should I watch?" to watching it |
-| [makeup-guide](https://github.com/byte4day/Claude-makeup-skill) | git | Interview first, then researched makeup recommendations |
+| [nummode](https://github.com/numancli/nummode) | git, python3 | Routes installed skills for big prompts; relays work to other agent CLIs |
+| [deep-research](https://github.com/numancli/deep-research) | git, python3 | Research skill and agent with a verified source ledger |
+| [copycat](https://github.com/numancli/Copycat) | git, node 20+, npm | Inspects a UI in a real browser and rebuilds it in your stack |
+| [terminal-linux](https://github.com/numancli/terminal-linux) | git, uv | A separate Linux desktop that agents can see and control |
+| [devops](https://github.com/numancli/devops-agent) | git, python3 | Deploy, debug and roll back apps from a coding agent |
+| [quranflow](https://github.com/numancli/quranflow) | git, python3 (mpv to play) | Qur'an recitation in the background while you code |
+| [product-video](https://github.com/numancli/claude-video-skill) | claude CLI | Claude Code plugin: product or game to a QA-gated promo video |
+| [bite-watch](https://github.com/numancli/bite-watch) | git | Gets you from "what should I watch?" to watching it |
+| [makeup-guide](https://github.com/numancli/Claude-makeup-skill) | git | Interview first, then researched makeup recommendations |
 
 ## Options
 
