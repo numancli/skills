@@ -51,21 +51,21 @@ known() {
   return 1
 }
 
-add_names() { # add_names ARRAY_NAME "a,b c"
-  local -n target="$1"
+# Fills the global NAMES. No namerefs: macOS ships bash 3.2, which lacks `local -n`.
+NAMES=()
+parse_names() { # parse_names "a,b c"
   local name
-  local -a names=()
-  read -r -a names <<< "${2//,/ }"
-  if (( ${#names[@]} == 0 )); then
+  NAMES=()
+  read -r -a NAMES <<< "${1//,/ }"
+  if (( ${#NAMES[@]} == 0 )); then
     echo "error: expected a skill name" >&2
     exit 2
   fi
-  for name in "${names[@]}"; do
+  for name in "${NAMES[@]}"; do
     if ! known "${name}"; then
       echo "error: unknown skill '${name}'. Run ./install.sh --list" >&2
       exit 2
     fi
-    target+=("${name}")
   done
 }
 
@@ -83,11 +83,11 @@ while [[ $# -gt 0 ]]; do
     --with-browser) WITH_BROWSER=1 ;;
     --skip)
       [[ $# -ge 2 ]] || { echo "error: --skip needs a skill name" >&2; exit 2; }
-      add_names SKIP "$2"; shift ;;
-    --skip=*) add_names SKIP "${1#--skip=}" ;;
+      parse_names "$2"; SKIP+=("${NAMES[@]}"); shift ;;
+    --skip=*) parse_names "${1#--skip=}"; SKIP+=("${NAMES[@]}") ;;
     -h|--help) usage; exit 0 ;;
     -*) echo "error: unknown option $1" >&2; usage >&2; exit 2 ;;
-    *) add_names ONLY "$1" ;;
+    *) parse_names "$1"; ONLY+=("${NAMES[@]}") ;;
   esac
   shift
 done
@@ -252,7 +252,8 @@ verb="installed"
 [[ "${DRY_RUN}" -eq 1 ]] && verb="would install"
 echo "${verb}: ${#ok[@]}   skipped: ${#skipped[@]}   failed: ${#failed[@]}"
 for s in "${skipped[@]:-}"; do [[ -n "${s}" ]] && echo "  skipped  ${s}"; done
-for s in "${failed[@]}"; do
+for s in "${failed[@]:-}"; do
+  [[ -n "${s}" ]] || continue
   if [[ "$DRY_RUN" -eq 1 ]]; then echo "  failed   $s"
   else echo "  failed   $s  ($LOG_DIR/$s.log)"; fi
 done
