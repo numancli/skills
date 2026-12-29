@@ -25,6 +25,14 @@ echo "${out}" | grep -q "would install nummode" || die "--dry-run did not list n
 [[ ! -e "$SKILLS_LOG_DIR" ]] || die "dry run created log directory"
 ok "--dry-run changes nothing"
 
+# Dry runs with stderr captured: bash 3.2 (macOS) used to ignore selections and
+# hit an unbound variable in the summary.
+out="$(bash "${I}" --dry-run --skip terminal-linux,bite-watch nummode bite-watch 2>&1)" || { echo "${out}"; die "dry-run selection failed"; }
+echo "${out}" | grep -q "would install nummode" || { echo "${out}"; die "selected skill missing"; }
+if echo "${out}" | grep -qE "would install (bite-watch|deep-research|terminal-linux)"; then echo "${out}"; die "selection ignored"; fi
+if echo "${out}" | grep -qE "invalid option|unbound variable"; then echo "${out}"; die "shell error"; fi
+ok "selections are honored without shell errors"
+
 mkdir -p "$FAKE/local repos/bite-watch"
 echo local-copy >"$FAKE/local repos/bite-watch/SKILL.md"
 bash "$I" --local "$FAKE/local repos" bite-watch || die "local install failed"
