@@ -38,6 +38,27 @@ The script ends with a summary. Each skill's full output is in `logs/<skill>.log
 
 Restart Claude Code, Cursor or Codex after installing so it loads the new skills.
 
+## Community skills
+
+`community.py` installs a set of third-party design, video, engineering and security skills into Claude Code:
+
+```bash
+./community.py --list      # see every source
+./community.py --dry-run   # see what would run
+./community.py             # install what is missing
+./community.py --only threejs
+```
+
+The sources are in [`community.json`](community.json). Nothing is copied into this repository: each skill is fetched from its author's repository, under that author's license. Repositories that are not Claude Code plugins are wrapped into local plugins in `~/.claude/skill-packs`. The Playwright MCP server is added too.
+
+These are other people's skills, taken from the latest version of each repository, and they can run commands on your machine. Read a source before you install it.
+
+Very large packs, duplicates and plugins that change every session are installed but turned off. Turn one on with `claude plugin enable NAME@MARKETPLACE`. Running the script again keeps your on/off choices.
+
+Related tools to install yourself: [Manim](https://github.com/ManimCommunity/manim), [Penpot](https://github.com/penpot/penpot), [Blender](https://www.blender.org/download/) (for `mcp-for-blender`) and [Poster Maker](https://github.com/dabodamjan/poster-maker).
+
+More skill directories: [awesome-claude-design-skills](https://github.com/zhuyansen/awesome-claude-design-skills), [awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills), [awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code), [sollexia/agent-skills](https://github.com/sollexia/agent-skills).
+
 ## Install from local checkouts
 
 Run `./install.sh --local .. bite-watch makeup-guide` when the repositories are sibling folders. Use only a trusted directory because the installer executes scripts from those folders. Add `--dry-run` to check paths first. A missing folder fails that skill without fetching it. The marketplace-only video plugin is skipped. Individual installers may still download dependencies.
@@ -46,9 +67,10 @@ Run `./install.sh --local .. bite-watch makeup-guide` when the repositories are 
 
 ```bash
 bash tests/test_install.sh /path/to/a/folder/of/skill/checkouts
+bash tests/test_community.sh
 ```
 
-Runs the installer in a throwaway home directory against local checkouts, with no network.
+Both run in a throwaway home directory against local repositories, with no network.
 
 ## License
 

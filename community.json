@@ -1,0 +1,41 @@
+{
+  "marketplaces": [
+    {"repo": "Leonxlnx/taste-skill"},
+    {"repo": "zstvns/design-skills"},
+    {"repo": "pbakaus/impeccable"},
+    {"repo": "connerkward/ckw-design-skill"},
+    {"repo": "emircanacardev/claude-design-skills"},
+    {"repo": "nextlevelbuilder/ui-ux-pro-max-skill"},
+    {"repo": "heydamir/unslop"},
+    {"repo": "JaimeJunr/claude-code-frontend-skills", "off": ["frontend-design", "impeccable", "ui-ux-pro-max", "taste", "taste-classics"]},
+    {"repo": "JimLiu/baoyu-skills"},
+    {"repo": "veryCoolTimo/imagegen-skills"},
+    {"repo": "ahujasid/blender-mcp", "off": ["mcp-for-blender"]},
+    {"repo": "obra/superpowers"},
+    {"repo": "addyosmani/agent-skills"},
+    {"repo": "Jeffallan/claude-skills"},
+    {"repo": "anthropics/skills", "off": ["document-skills", "claude-api"]},
+    {"repo": "trailofbits/skills", "off": ["gh-cli", "modern-python", "fp-check", "zeroize-audit"]},
+    {"repo": "upstash/context7"},
+    {"repo": "anthropics/claude-plugins-official",
+     "only": ["agent-sdk-dev", "commit-commands", "feature-dev", "frontend-design", "plugin-dev", "pr-review-toolkit", "code-review", "explanatory-output-style", "learning-output-style", "hookify", "ralph-loop", "security-guidance"],
+     "off": ["code-review", "explanatory-output-style", "learning-output-style", "hookify", "ralph-loop", "security-guidance"]},
+    {"repo": "alirezarezvani/claude-skills", "off": ["*"]}
+  ],
+  "packs": [
+    {"name": "designskills-arnavpuri", "repo": "ArnavPuri/designskills", "path": "skills", "description": "Graphic design, UI and image generation"},
+    {"name": "threejs-skills", "repo": "SoftwareInFocus/threejs-skills", "path": "agent-skills", "description": "Three.js, WebGL and web design effects"},
+    {"name": "remotion-skills", "repo": "remotion-dev/skills", "path": "skills", "description": "Remotion video"},
+    {"name": "vercel-agent-skills", "repo": "vercel-labs/agent-skills", "path": "skills", "description": "Vercel React, design and deploy"},
+    {"name": "find-skills", "repo": "vercel-labs/skills", "path": "skills/find-skills", "description": "Find and install more skills"},
+    {"name": "graphic-design-skills", "repo": "purvanshi/design-skills", "path": ".claude/skills", "description": "Posters, flyers, logos, print and social"},
+    {"name": "poster-generator", "repo": "howardz27/poster-generator-skill", "path": ".", "description": "Poster generator"},
+    {"name": "design-intelligence-kit", "repo": "futurepitcher/claude-design-kit", "path": "skills", "flat": true, "description": "Design styles, palettes and critique"},
+    {"name": "composio-general", "repo": "ComposioHQ/awesome-claude-skills", "path": ".", "exclude": ["composio-skills", "document-skills", "template-skill"], "description": "General skills"},
+    {"name": "composio-apps", "repo": "ComposioHQ/awesome-claude-skills", "path": "composio-skills", "off": true, "description": "App automation, needs a Composio account"},
+    {"name": "trailofbits-commands", "repo": "trailofbits/claude-code-config", "commands": "commands", "off": true, "description": "fix-issue, review-pr and merge-dependabot commands"}
+  ],
+  "mcp": [
+    {"name": "playwright", "command": ["npx", "-y", "@playwright/mcp@latest"]}
+  ]
+}
